@@ -1,0 +1,96 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+
+{% block title %}{{ page.title or '关于' }} | {{ title }}{% endblock %}
+
+{% block class %}page aether-about{% endblock %}
+
+{% block content %}
+  <article class="aether-about__article" lang="{{ page.lang }}">
+
+    {#- ============== HERO ============== -#}
+    <header class="aether-about__hero">
+      {%- if page.eyebrow or page.kicker %}
+        <div class="aether-about__eyebrow">{{ page.eyebrow or page.kicker }}</div>
+      {%- else %}
+        <div class="aether-about__eyebrow">关于 · {{ aether_iso_date(page.date or page.updated) }}</div>
+      {%- endif %}
+
+      <h1 class="aether-about__title">
+        {%- if page.headline -%}
+          {{ page.headline | safe }}
+        {%- else -%}
+          {{ page.title }}
+        {%- endif -%}
+      </h1>
+
+      {%- if page.lede %}
+        <p class="aether-about__lede">{{ page.lede | safe }}</p>
+      {%- endif %}
+    </header>
+
+    {#- ============== NOW (Currently / Recently / Always) ============== -#}
+    {%- if page.now %}
+      <section class="aether-about__now">
+        <div class="aether-about__sec-label">
+          <span>正在做什么</span>
+        </div>
+        <div class="aether-about__now-grid">
+          {%- if page.now.currently %}
+            <div class="aether-about__now-card">
+              <h3>正在做</h3>
+              <ul>{% for item in page.now.currently %}<li>{{ item | safe }}</li>{% endfor %}</ul>
+            </div>
+          {%- endif %}
+          {%- if page.now.recently %}
+            <div class="aether-about__now-card">
+              <h3>最近做过</h3>
+              <ul>{% for item in page.now.recently %}<li>{{ item | safe }}</li>{% endfor %}</ul>
+            </div>
+          {%- endif %}
+          {%- if page.now.always %}
+            <div class="aether-about__now-card">
+              <h3>一直在做</h3>
+              <ul>{% for item in page.now.always %}<li>{{ item | safe }}</li>{% endfor %}</ul>
+            </div>
+          {%- endif %}
+        </div>
+      </section>
+    {%- endif %}
+
+    <section class="aether-about__selected">
+      <h2>代表内容</h2>
+      {% for path in aether_paths() %}<div><h3>{{ path.intent }}</h3><ul>{% for p in path.posts %}<li><a href="{{ url_for(p.url) }}">{{ p.title }}</a></li>{% endfor %}</ul></div>{% endfor %}
+    </section>
+
+    {% if page.websites %}
+      <section class="aether-about__contact" aria-labelledby="author-websites-title">
+        <h2 id="author-websites-title">文字之外</h2>
+        <ul class="aether-about__contact-list">
+          {% for link in page.websites %}
+          <li><a href="{{ link.url }}"><span>{{ link.label }}</span><span aria-hidden="true">↗</span></a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {#- ============== CONTACT ============== -#}
+    {%- if page.contact %}
+      <section class="aether-about__contact">
+        <div class="aether-about__sec-label">
+          <span>如何联系</span>
+        </div>
+        <ul class="aether-about__contact-list">
+          {%- for c in page.contact %}
+            <li><a href="{{ c.url }}" {% if c.url and c.url.startsWith('http') %}target="_blank" rel="noopener"{% endif %}>
+              <span>{{ c.label }}</span><span class="aether-about__contact-arr">→</span>
+            </a></li>
+          {%- endfor %}
+        </ul>
+      </section>
+    {%- endif %}
+
+  </article>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

@@ -1,0 +1,29 @@
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.log
+*.iml
+yarn.lock
+node_modules/
+.nyc_output/
+coverage/
+.env
+.venv/
+
+# Local agent planning records
+/task_plan.md
+/findings.md
+/progress.md
+
+# Open Design / temp artifacts
+.od-skills/
+.learnings/
+.tmp/
+*.artifact.json
+aether-home-mockup.html
+audit-log.md
+audit-plan.json
+audit-plan.md
+sync-log.md
+mq*.png

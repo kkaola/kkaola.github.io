@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  {%- if theme.scheme === 'Aether' %}
+  <script>
+    (() => {
+      let stored;
+      try { stored = localStorage.getItem('aether-color-scheme'); } catch {}
+      const mode = '{{ aether_mode() }}';
+      const scheme = mode !== 'auto' ? mode : ['light', 'dark'].includes(stored) ? stored : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-color-scheme', scheme);
+    })();
+  </script>
+  {%- endif %}
+  {{ partial('_partials/head/head.njk', {}, {cache: theme.cache.enable}) }}
+  {%- include '_partials/head/head-unique.njk' -%}
+  {% if theme.scheme === 'Aether' %}<style>{{ aether_styles() | safe }}</style>{% endif %}
+  <title>{% block title %}{% endblock %}</title>
+  {{ partial('_third-party/analytics/index.njk', {}, {cache: theme.cache.enable}) }}
+  {{ partial('_scripts/index.njk', {}, {cache: theme.cache.enable}) }}
+  {{ partial('_third-party/index.njk', {}, {cache: theme.cache.enable}) }}
+  {{ partial('_third-party/statistics/index.njk', {}, {cache: theme.cache.enable}) }}
+  {%- include '_third-party/math/index.njk' -%}
+  {%- include '_third-party/quicklink.njk' -%}
+  {{- next_inject('head') }}
+  <noscript>
+    <link rel="stylesheet" href="{{ url_for(theme.css) }}/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage"{% if theme.motion.enable %} class="use-motion"{% endif %}{% if theme.scheme === 'Aether' %} data-aether data-aether-copy-label="{{ aether_text('copy_code') }}" data-aether-copied-label="{{ aether_text('copied') }}" data-aether-root="{{ config.root }}" data-aether-dark-label="{{ aether_text('switch_dark') }}" data-aether-light-label="{{ aether_text('switch_light') }}" data-aether-glass="{{ aether_glass().enable }}" data-aether-pointer="{{ aether_glass().pointer }}" data-aether-follow="{{ aether_glass().follow }}"{% endif %}>
+  <div class="headband"></div>
+
+  {%- if theme.scheme === 'Aether' and theme.aether and theme.aether.reading_progress %}
+  <div class="aether-reading-progress" aria-hidden="true"><span></span></div>
+  {%- endif %}
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader" data-aether-glass="surface">
+        {%- if theme.scheme === 'Aether' -%}
+          <div class="aether-header-row">
+            {{ partial('_partials/header/brand.njk') }}
+            {{ partial('_partials/header/menu.njk', {}, {cache: theme.cache.enable}) }}
+            {%- if theme.aether and theme.aether.cmdk and theme.aether.cmdk.enable !== false %}
+              <button class="aether-search-btn" type="button" data-aether-cmdk-trigger
+                      aria-label="{{ aether_text('search') }} (⌘K)" data-aether-glass="button">
+                <span class="aether-search-btn__icon" aria-hidden="true">{{ aether_icon('search') }}</span>
+                <span class="aether-search-btn__label">{{ aether_text('search') }}</span>
+                <kbd class="aether-search-btn__kbd">⌘K</kbd>
+              </button>
+            {%- endif %}
+            {% if aether_mode() === 'auto' %}<button class="aether-dark-toggle" type="button" aria-label="{{ aether_text('switch_dark') }}" data-aether-glass="button">{{ aether_icon('moon') }}{{ aether_icon('sun') }}</button>{% endif %}
+          </div>
+          {{ partial('_partials/search/index.njk', {}, {cache: theme.cache.enable}) }}
+          {{- next_inject('header') }}
+        {%- else -%}
+          {%- include '_partials/header/index.njk' -%}
+        {%- endif -%}
+      </header>
+      {%- if theme.sidebar.display !== 'remove' %}
+        {% block sidebar %}{% endblock %}
+      {%- endif %}
+    </div>
+
+    <div class="main-inner {% block class %}{% endblock %}">
+      {%- include '_partials/header/sub-menu.njk' -%}
+      {% block content %}{% endblock %}
+      {%- include '_partials/comments.njk' -%}
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      {%- if theme.scheme === 'Aether' -%}
+      {%- set aether_brand = theme.aether and theme.aether.brand or {} -%}
+      {%- set brand_text = aether_brand.text or config.title or 'AETHER' -%}
+      {%- set brand_dot  = aether_brand.dot if aether_brand.dot is defined else true -%}
+      {%- set since_year = (theme.footer and theme.footer.since) or date(null, 'YYYY') -%}
+      {%- set tagline    = (theme.aether and theme.aether.footer and theme.aether.footer.tagline) or '' -%}
+      <div class="aether-footer">
+        <div class="aether-foot-brand">
+          <span class="aether-foot-logo">{{ brand_text }}{%- if brand_dot %}<span class="dot"></span>{%- endif %}</span>
+          {%- if tagline %}<p>{{ tagline }}</p>{%- endif %}
+        </div>
+        <div class="aether-foot-meta">
+          {% if theme.site_links and theme.site_links.length %}
+          <nav class="author-sites" aria-label="我的网站">
+            {% for link in theme.site_links %}
+              {% if link.current %}<span aria-current="page">{{ link.label }}</span>
+              {% else %}<a href="{{ link.url }}">{{ link.label }} ↗</a>{% endif %}
+            {% endfor %}
+          </nav>
+          {% endif %}
+
+          <span>© {{ since_year }}–{{ date(null, 'YYYY') }} {{ author }}</span>
+          {%- for entry in site.pages.toArray() %}
+            {%- if entry.layout === 'guestbook' %}
+          <a href="{{ url_for(entry.path) }}">{{ entry.title or '留言板' }}</a>
+            {%- endif %}
+          {%- endfor %}
+          {%- if theme.social %}
+          <span class="aether-foot-social">
+            {%- for name, entry in theme.social -%}
+              {%- set parts = entry.split('||') -%}
+              {%- set url   = parts[0] | trim -%}
+              {%- set icon  = (parts[1] | trim) or 'fa fa-link' -%}
+              <a href="{{ url }}" target="_blank" rel="noopener" title="{{ name }}" aria-label="{{ name }}">
+                <i class="{{ icon }}"></i>
+              </a>
+            {%- endfor %}
+          </span>
+          {%- endif %}
+          <span>由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & Aether 驱动</span>
+        </div>
+      </div>
+      {%- else -%}
+      {%- include '_partials/languages.njk' -%}
+      {{ partial('_partials/footer.njk', {}, {cache: theme.cache.enable}) }}
+      {%- endif -%}
+    </div>
+  </footer>
+
+  {{ partial('_partials/widgets.njk', {}, {cache: theme.cache.enable}) }}
+
+  {%- if theme.scheme === 'Aether' -%}
+    {%- include '_partials/cmdk.njk' -%}
+  {%- endif -%}
+
+  {{- next_inject('bodyEnd') }}
+</body>
+</html>

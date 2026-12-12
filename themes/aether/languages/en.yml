@@ -1,0 +1,174 @@
+name: English
+
+title:
+  archive: Archive
+  category: Category
+  tag: Tag
+  schedule: Schedule
+
+menu:
+  home: Home
+  archives: Archives
+  categories: Categories
+  tags: Tags
+  about: About
+  search: Search
+  schedule: Schedule
+  sitemap: Sitemap
+  commonweal: Commonweal 404
+
+sidebar:
+  overview: Overview
+  toc: Table of Contents
+  links: Links
+
+post:
+  posted: Posted on
+  edited: Edited on
+  created: Created
+  modified: Modified
+  edit: Edit this post
+  in: In
+  read_more: Read more
+  untitled: Untitled
+  sticky: Sticky
+  views: Views
+  related_posts: Related Posts
+  copyright:
+    author: Post author
+    link: Post link
+    post_author: Written by
+    post_link: This article originally appeared on
+    license_title: Copyright Notice
+    license_content: "All articles in this blog are licensed under %s unless stating additionally."
+    license_content_reprint: "This article is a reprinted article and has been reprinted with permission. Please indicate the source!"
+
+footer:
+  powered: "Powered by %s"
+  total_views: Total Views
+  total_visitors: Total Visitors
+
+widget:
+  github: Follow me on GitHub
+  chat: Chat
+
+counter:
+  tag_cloud:
+    zero: No tags
+    one: 1 tag in total
+    other: "%d tags in total"
+
+  categories:
+    zero: No categories
+    one: 1 category in total
+    other: "%d categories in total"
+
+  archive_posts:
+    zero: No posts.
+    one: 1 post.
+    other: "%d posts in total."
+
+state:
+  posts: posts
+  tags: tags
+  categories: categories
+
+search:
+  placeholder: Searching...
+  empty: "We didn't find any results for the search: %s"
+  hits_time: "%s results found in %s ms"
+  hits: "%s results found"
+
+cheers:
+  um: Um..
+  ok: OK
+  nice: Nice
+  good: Good
+  great: Great
+  excellent: Excellent
+
+keep_on: Keep on posting.
+
+symbol:
+  comma: ", "
+  period: ". "
+  colon: ": "
+
+reward:
+  donate: Donate
+  wechatpay: WeChat Pay
+  alipay: Alipay
+  paypal: PayPal
+  bitcoin: Bitcoin
+  comment: Buy me a coffee
+
+follow_me:
+  welcome: Welcome to my other publishing channels
+
+accessibility:
+  nav_toggle: Toggle navigation bar
+  prev_page: Previous page
+  next_page: Next page
+  back_to_top: Back to top
+  select_lang: Select language
+
+symbols_count_time:
+  count: Word count in article
+  count_total: Word count total
+  time: Reading time
+  time_total: Reading time total
+  time_minutes: mins.
+
+aether:
+  about: About the author
+  read: Explore the archive
+  caption: Writing gives thoughts a lasting shape.
+  latest: Recent writing
+  all_posts: All posts
+  newest: New
+  paths: Start here
+  series: Series
+  all_series: All series
+  personal: Notes and photographs
+  notes: Notes
+  visuals: Photographs
+  all: All
+  subscribe: Follow updates
+  search: Search archive
+  search_placeholder: Search posts, series, notes and photographs…
+  issue: Issue {value}
+  close: Close
+  open: Open
+  navigate: Navigate
+  content_types: Content types
+  search_results: Search results
+  loading: Loading the archive…
+  indexed: '{value} entries indexed'
+  search_failed: Search unavailable. Press Enter to browse the archive.
+  no_results: No matches. Try another keyword or filter.
+  results: '{value} results'
+  post: Post
+  visual: Photograph
+  note: Note
+  page: Page
+  category: Category
+
+  switch_dark: Switch to dark mode
+  switch_light: Switch to light mode
+  article_count: '{value} posts'
+  since: Writing since {value}.
+  empty_archive: Your archive starts with the first post.
+  featured_series: Featured series
+  series_invitation: Follow a topic a little further.
+  browse_series: Browse series
+  updated: Updated
+  articles: posts
+  since_short: since {value}
+  series_count: '{value} long-running topics'
+  series_description: Follow a question over time, and leave a trail worth returning to.
+  started: Started
+  reading_order: Reading order
+  browse: Browse archive
+  writing: Writing
+  copy_code: Copy code
+  copied: Copied

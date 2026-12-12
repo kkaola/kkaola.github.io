@@ -1,0 +1,81 @@
+{
+  "name": "hexo-theme-aether",
+  "version": "0.1.2",
+  "description": "Aether — a reading-first Hexo theme with configurable liquid glass surfaces.",
+  "main": "package.json",
+  "files": [
+    "docs/AETHER.md",
+    "docs/DESIGN.md",
+    "docs/CONTENT-STANDARD.md",
+    "docs/AUTHORS.md",
+    "docs/AGPL3.md",
+    "languages",
+    "layout",
+    "scripts",
+    "source",
+    "_config.yml",
+    "_vendors.yml",
+    "docs/MIGRATION-0.1.md",
+    "docs/LICENSE.txt",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "eslint": "eslint scripts/ source/js test/ tools/aether-smoke.js tools/build-icons.js",
+    "stylint": "node tools/aether-smoke.js --styles-only",
+    "test": "mocha test/index.js",
+    "test-cov": "c8 npm test",
+    "hooks:install": "node .githooks/install.js",
+    "test:smoke": "node tools/aether-smoke.js",
+    "prepublishOnly": "npm run eslint && npm test",
+    "build:icons": "node tools/build-icons.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whyliam/hexo-theme-aether.git"
+  },
+  "keywords": [
+    "hexo",
+    "hexo-theme",
+    "aether",
+    "blog",
+    "liquid-glass"
+  ],
+  "dependencies": {
+    "@adobe/css-tools": "^5.0.0",
+    "hexo-util": "^4.0.0",
+    "js-yaml": "^4.3.2"
+  },
+  "author": "Liam (https://github.com/whyliam)",
+  "license": "AGPL-3.0-only",
+  "bugs": {
+    "url": "https://github.com/whyliam/hexo-theme-aether/issues"
+  },
+  "homepage": "https://github.com/whyliam/hexo-theme-aether",
+  "devDependencies": {
+    "@next-theme/eslint-config": "^0.0.5",
+    "c8": "^12.0.0",
+    "chai": "6.2.2",
+    "eslint": "9.39.2",
+    "hexo": "8.1.1",
+    "hexo-renderer-marked": "7.0.1",
+    "mocha": "^12.0.3",
+    "sharp": "^0.35.5"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "contributors": [
+    {
+      "name": "NexT contributors",
+      "url": "https://theme-next.js.org"
+    }
+  ],
+  "overrides": {
+    "glob@>=9 <14.0.2": "^14.0.6",
+    "minimatch@>=7 <11.0.1": "^11.0.8"
+  }
+}
